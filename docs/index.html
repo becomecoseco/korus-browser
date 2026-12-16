@@ -136,8 +136,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dot.run{color:var(--run)}.dot.run::after{content:"";position:absolute;inset:3.4px;border-radius:50%;background:currentColor}
 .dot.wr{color:#777}
 .dot.re{color:var(--warn)}.dot.re::after{content:"!";position:absolute;inset:0;display:grid;place-items:center;font-size:9px;font-weight:800;line-height:1}
-.drop{margin:10px;border:1.5px dashed #cfd2d6;border-radius:12px;padding:12px;font-size:12px;color:#777;text-align:center;transition:background .3s ease,border-color .3s ease}
-.flypdf{position:absolute;right:-180px;top:120px;display:flex;flex-direction:column;gap:8px;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .3s ease;opacity:0;z-index:3}
+.fab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:28px 0 14px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%)}
+.fab span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 14px;border-radius:99px;background:#111;color:#fff;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.06);transition:transform .3s ease,box-shadow .3s ease}
+.fab svg{width:16px;height:16px}
+.flypdf{position:absolute;left:50%;bottom:66px;display:flex;flex-direction:column;gap:8px;transform:translate(-50%,44px);transition:transform .7s cubic-bezier(.2,.7,.2,1) .45s,opacity .3s ease .45s;opacity:0;z-index:3}
 .pdf{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:8px 12px 8px 8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.25);font-size:12px;white-space:nowrap}
 .pdf b{display:grid;place-items:center;width:26px;height:30px;border-radius:5px;background:#e5484d;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.02em}
 .fill{transform:translateX(100%)}
@@ -205,8 +207,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .g-text{display:flex;flex-direction:column;gap:3px;line-height:1.6}
 
 /* 단계 */
-.win.s1 .flypdf{opacity:1;transform:translate(-320px,0)}
-.win.s1 .drop{background:#f3f7ff;border-color:var(--run);color:var(--run)}
+.win.s1 .flypdf{opacity:1;transform:translate(-50%,0)}
+.win.s1 .fab span{transform:scale(.96);box-shadow:0 0 0 4px rgba(17,17,17,.1)}
 .win.s2 .flypdf{opacity:0;transition-delay:0s}
 .win.s2 .list{transform:translateX(-30%);opacity:0}
 .win.s2 .fill{transform:none}
@@ -488,7 +490,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4M16 12h4"/><circle cx="12" cy="12" r="4"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3.5 14.5a1.5 1.5 0 0 1 2.3-2L9 15V11"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-fileplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   </defs>
 </svg>
@@ -521,7 +523,7 @@ footer .logo{font-size:15px;color:var(--ink)}
 
   <div class="stage" id="demo">
     <div class="fit" id="fit">
-      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 설계도서 PDF를 옆 패널에 놓으면 값을 읽고, Korus 공사품의 화면을 채운 뒤, 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
+      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 사이드바의 「PDF 선택」으로 설계도서를 고르면 값을 읽고, Korus 공사품의 화면을 채운 뒤, 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
         <div class="w-tabs">
           <div class="w-tab">공사품의 · KORUS<i>✕</i></div><div class="w-plus">+</div>
           <div class="w-ctl"><span>—</span><span>▢</span><span>✕</span></div>
@@ -548,8 +550,7 @@ footer .logo{font-size:15px;color:var(--ink)}
           </div>
           <div class="w-panel">
             <div class="pane list">
-              <div class="p-head"><span class="back">‹</span>공사품의<span class="r"><svg><use href="#i-plus"/></svg><svg><use href="#i-gear"/></svg></span></div>
-              <div class="drop">설계도서 PDF를 여기에 놓으면 새 품의를 채웁니다</div>
+              <div class="p-head"><span class="back">‹</span>공사품의<span class="r"><svg><use href="#i-gear"/></svg></span></div>
               <div class="p-list">
                 <div class="grp"><span class="dot re"></span>재검토 <em>1</em></div>
                 <div class="row"><span class="dot re"></span>공학관 3층 복도 조명 교체 공사</div>
@@ -562,9 +563,10 @@ footer .logo{font-size:15px;color:var(--ink)}
                 <div class="row"><span class="dot ok"></span>기숙사 옥상 방수 공사</div>
                 <div class="row"><span class="dot ok"></span>국제관 화장실 개보수 공사</div>
               </div>
+              <div class="fab"><span><svg><use href="#i-fileplus"/></svg>PDF 선택</span></div>
             </div>
             <div class="pane fill">
-              <div class="p-head">‹ 서류로 채우기<span class="r">다시 고르기</span></div>
+              <div class="p-head">‹ 새 공사품의<span class="r">다시 고르기</span></div>
               <div class="f-body">
                 <div class="f-files">
                   <span class="f-lab">넣은 서류</span>
@@ -620,7 +622,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       </div>
     </div>
     <div class="steps" role="tablist" aria-label="데모 단계">
-      <button class="step" role="tab" aria-selected="true"><b><i>1</i>서류 놓기</b><span>설계도서 PDF를 옆 패널에 끌어다 놓습니다.</span></button>
+      <button class="step" role="tab" aria-selected="true"><b><i>1</i>PDF 선택</b><span>목록 아래 단추를 눌러 설계도서 PDF를 고릅니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>2</i>읽은 값 확인</b><span>품의명, 기간, 금액, 공종을 읽어 먼저 보여 줍니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>3</i>Korus에 넣기</b><span>공사품의 화면을 채우고 저장 직전에 멈춥니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>4</i>기안까지</b><span>결재선과 본문을 넣은 기안 창을 엽니다.</span></button>
@@ -633,7 +635,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <div class="eyebrow">맡길 수 있는 업무</div>
     <div class="duo">
       <h2 id="jobs-t">Korus 업무를<br>동료에게 넘기듯.</h2>
-      <p class="side">서류를 놓으면 그 업무에 맞는 칸을 찾아 채웁니다. <b>품의부터 준공과 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
+      <p class="side">서류를 고르면 그 업무에 맞는 칸을 찾아 채웁니다. <b>품의부터 준공과 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
     </div>
   </div>
   <div class="jobs">
@@ -780,7 +782,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <h3>새 버전은 알아서</h3>
       <p>켜 둔 동안에도 새 버전을 확인하고 뒤에서 미리 받아 둡니다. 사이드바 메뉴 맨 아래 「업데이트 준비됨」을 누르면 바뀐 점을 보고 「다시 시작」이나 「끌 때 설치」를 고릅니다. 설치 창 없이 깔리고, 창 크기와 열려 있던 탭, 사이드바 목록이 그대로 돌아옵니다.</p>
       <div class="ui"><div class="updwrap">
-        <div class="updui"><span class="r">공람</span><span class="r">진행</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.5.0</small></span></div>
+        <div class="updui"><span class="r">공람</span><span class="r">진행</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.6.0</small></span></div>
         <div class="upd-steps"><div><span class="dot ok"></span>미리 받아 두기</div><div><span class="dot ok"></span>창 없이 설치</div><div><span class="dot run"></span>하던 그대로 다시 열기</div></div>
       </div></div>
     </article>
@@ -792,7 +794,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <div class="eyebrow">업무별 장면</div>
     <div class="duo">
       <h2 id="cases-t">업무마다,<br>넣는 서류만 다릅니다.</h2>
-      <p class="side">서류를 놓으면 칸이 채워지고 결재선이 붙습니다. 위 이름을 눌러 업무를 바꿔 보세요.</p>
+      <p class="side">서류를 고르면 칸이 채워지고 결재선이 붙습니다. 위 이름을 눌러 업무를 바꿔 보세요.</p>
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="업무 고르기">
