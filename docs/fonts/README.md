@@ -1,0 +1,2 @@
+Pretendard Variable v1.3 조각. Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard.
+SIL Open Font License 1.1: https://github.com/orioncactus/pretendard/blob/main/LICENSE
