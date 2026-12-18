@@ -224,7 +224,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .win.s3 .k-form>div:nth-child(n) .kf .v{transition-delay:.2s}
 .win.s3 .kf.hot{animation:cool 2.4s ease 1.2s forwards}
 @keyframes cool{to{background:#eef0f2}}
-.win.s3 .f-foot .a{box-shadow:0 0 0 3px rgba(47,107,216,.35)}
+.win.s4 .f-foot .a{box-shadow:0 0 0 3px rgba(47,107,216,.35)}
 .win.s4 .gian{transform:none}
 .win.s4 .g-up::after{opacity:1;animation:ring 1.6s ease-in-out .8s infinite}
 .win.s4 .g-tip{opacity:1;transform:none}
@@ -524,7 +524,7 @@ footer .logo{font-size:15px;color:var(--ink)}
 
   <div class="stage" id="demo">
     <div class="fit" id="fit">
-      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 사이드바의 「PDF 선택」으로 설계도서를 고르면 값을 읽고, Korus 공사품의 화면을 채운 뒤, 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
+      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 사이드바의 「설계도서 업로드」로 설계도서를 올리면 값을 읽어 곧바로 Korus 공사품의 화면을 채우고, 「기안까지」를 누르면, 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
         <div class="w-tabs">
           <div class="w-tab">공사품의 · KORUS<i>✕</i></div><div class="w-plus">+</div>
           <div class="w-ctl"><span>—</span><span>▢</span><span>✕</span></div>
@@ -564,7 +564,7 @@ footer .logo{font-size:15px;color:var(--ink)}
                 <div class="row"><span class="dot ok"></span>기숙사 옥상 방수 공사</div>
                 <div class="row"><span class="dot ok"></span>국제관 화장실 개보수 공사</div>
               </div>
-              <div class="fab"><span><svg><use href="#i-fileplus"/></svg>PDF 선택</span></div>
+              <div class="fab"><span><svg><use href="#i-fileplus"/></svg>설계도서 업로드</span></div>
             </div>
             <div class="pane fill">
               <div class="p-head">‹ 새 공사품의<span class="r">다시 고르기</span></div>
@@ -580,7 +580,7 @@ footer .logo{font-size:15px;color:var(--ink)}
                 <div class="f-fld"><span>낙찰추정액</span><div class="f-in"><span class="v">14,251,000</span><span class="u">원</span></div></div>
                 <div class="f-fld"><span>공종별 금액</span><div class="f-two"><div class="f-in"><span class="v">건축 9,268,000</span></div><div class="f-in"><span class="v">전기 4,983,000</span></div></div><span class="f-src">공종은 파일 이름의 괄호에서 가져왔습니다</span></div>
               </div>
-              <div class="f-foot"><span class="a">Korus에 넣기</span><span class="b">기안까지</span><span class="f-note">저장 직전에서 멈춥니다</span></div>
+              <div class="f-foot"><span class="a">기안까지</span><span class="f-note">Korus에 저장 직전까지 넣었습니다</span></div>
             </div>
             <div class="flypdf" aria-hidden="true">
               <div class="pdf"><b>PDF</b>설계도서(건축).pdf</div>
@@ -623,10 +623,10 @@ footer .logo{font-size:15px;color:var(--ink)}
       </div>
     </div>
     <div class="steps" role="tablist" aria-label="데모 단계">
-      <button class="step" role="tab" aria-selected="true"><b><i>1</i>PDF 선택</b><span>목록 아래 단추를 눌러 설계도서 PDF를 고릅니다.</span></button>
+      <button class="step" role="tab" aria-selected="true"><b><i>1</i>설계도서 업로드</b><span>목록 아래 단추 하나로 설계도서 PDF를 올립니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>2</i>읽은 값 확인</b><span>품의명, 기간, 금액, 공종을 읽어 먼저 보여 줍니다.</span></button>
-      <button class="step" role="tab" aria-selected="false"><b><i>3</i>Korus에 넣기</b><span>공사품의 화면을 채우고 저장 직전에 멈춥니다.</span></button>
-      <button class="step" role="tab" aria-selected="false"><b><i>4</i>기안까지</b><span>결재선과 본문을 넣은 기안 창을 엽니다.</span></button>
+      <button class="step" role="tab" aria-selected="false"><b><i>3</i>바로 Korus에</b><span>읽자마자 공사품의 화면을 채우고 저장 직전에 멈춥니다. 고친 값은 그 칸만 다시 넣습니다.</span></button>
+      <button class="step" role="tab" aria-selected="false"><b><i>4</i>기안까지</b><span>같은 단추가 「기안까지」로 바뀝니다. 저장하고 결재선과 본문을 넣은 기안 창을 엽니다.</span></button>
     </div>
   </div>
 </section>
@@ -636,7 +636,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <div class="eyebrow">맡길 수 있는 업무</div>
     <div class="duo">
       <h2 id="jobs-t">Korus 업무를<br>동료에게 넘기듯.</h2>
-      <p class="side">서류를 고르면 그 업무에 맞는 칸을 찾아 채웁니다. <b>품의부터 착공, 준공, 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
+      <p class="side">목록 아래 「서류 업로드」 단추 하나로 시작합니다. 서류에 맞는 건을 찾아 칸을 채우고, 같은 단추가 「기안까지」로 바뀝니다. <b>품의부터 착공, 준공, 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
     </div>
   </div>
   <div class="jobs">
@@ -662,7 +662,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <div class="ic"><svg><use href="#i-hammer"/></svg></div>
       <div><h3>착공정보관리</h3><span class="addr">korus://착공정보관리</span></div>
       <div class="in">넣는 서류<div class="tagrow"><span class="tag">착공계</span></div></div>
-      <p class="out">PDF를 고르면 맞는 건을 찾아 착공일자와 책임기술자를 바로 넣습니다.</p>
+      <p class="out">착공계를 올리면 맞는 건을 찾아 착공일자와 책임기술자를 바로 넣습니다.</p>
     </article>
     <article class="job rise">
       <div class="ic"><svg><use href="#i-prog"/></svg></div>
@@ -674,7 +674,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <div class="ic"><svg><use href="#i-flag"/></svg></div>
       <div><h3>준공정보</h3><span class="addr">korus://준공정보</span></div>
       <div class="in">넣는 서류<div class="tagrow"><span class="tag">준공계</span></div></div>
-      <p class="out">실지 준공 날짜를 준공일자에 넣고 준공계를 첨부합니다.</p>
+      <p class="out">준공계를 올리면 맞는 건을 찾아 준공일자를 넣고 준공계를 첨부합니다.</p>
     </article>
     <article class="job rise">
       <div class="ic"><svg><use href="#i-check"/></svg></div>
@@ -686,7 +686,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <div class="ic"><svg><use href="#i-inbox"/></svg></div>
       <div><h3>납품정보</h3><span class="addr">korus://납품정보</span></div>
       <div class="in">넣는 서류<div class="tagrow"><span class="tag">완료계</span></div></div>
-      <p class="out">용역 완료계에서 날짜를 읽어 넣고 완료계를 첨부합니다.</p>
+      <p class="out">완료계를 올리면 맞는 건을 찾아 날짜를 넣고 완료계를 첨부합니다.</p>
     </article>
     <article class="job rise">
       <div class="ic"><svg><use href="#i-send"/></svg></div>
@@ -795,7 +795,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <h3>새 버전은 알아서</h3>
       <p>켜 둔 동안에도 새 버전을 확인하고 뒤에서 미리 받아 둡니다. 사이드바 메뉴 맨 아래 「업데이트 준비됨」을 누르면 바뀐 점을 보고 「다시 시작」이나 「끌 때 설치」를 고릅니다. 설치 창 없이 깔리고, 창 크기와 열려 있던 탭, 사이드바 목록이 그대로 돌아옵니다.</p>
       <div class="ui"><div class="updwrap">
-        <div class="updui"><span class="r">공람</span><span class="r">진행</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.8.3</small></span></div>
+        <div class="updui"><span class="r">공람</span><span class="r">진행</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.9.0</small></span></div>
         <div class="upd-steps"><div><span class="dot ok"></span>미리 받아 두기</div><div><span class="dot ok"></span>창 없이 설치</div><div><span class="dot run"></span>하던 그대로 다시 열기</div></div>
       </div></div>
     </article>
