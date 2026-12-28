@@ -210,8 +210,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .win.s1 .flypdf{opacity:1;transform:translate(-50%,0)}
 .win.s1 .fab span{transform:scale(.96);box-shadow:0 0 0 4px rgba(17,17,17,.1)}
 .win.s2 .flypdf{opacity:0;transition-delay:0s}
-.win.s2 .list{transform:translateX(-30%);opacity:0}
-.win.s2 .fill{transform:none}
+.win.s3 .list{transform:translateX(-30%);opacity:0}
+.win.s3 .fill{transform:none}
 .win .f-in .v{opacity:0;transform:translateY(6px)}
 .win.s2 .f-in .v{opacity:1;transform:none}
 .win.s2 .f-fld:nth-child(1) .v{transition-delay:.5s}
@@ -226,6 +226,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes cool{to{background:#eef0f2}}
 .win.s4 .f-foot .a{box-shadow:0 0 0 3px rgba(47,107,216,.35)}
 .win.s4 .gian{transform:none}
+/* 넣기 전 확인 창 */
+.cfm{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(20,22,26,.42);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.win.s2 .cfm{opacity:1;visibility:visible;transition-delay:.35s}
+.win.s3 .cfm{opacity:0;visibility:hidden;transition-delay:0s}
+.cfm .card{width:920px;height:560px;background:#fff;border-radius:14px;display:grid;grid-template-rows:48px 1fr 60px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(0,0,0,.35)}
+.cfm .ch{display:flex;align-items:center;gap:8px;padding:0 20px;font-weight:600;font-size:14px;border-bottom:1px solid #ececec}
+.cfm .ch em{font-style:normal;font-weight:400;font-size:12px;color:#8a8a8a}
+.cfm .cb{display:grid;grid-template-columns:350px minmax(0,1fr);min-height:0}
+.cfm .cl{padding:14px 20px;border-right:1px solid #ececec;overflow:hidden}
+.cfm .cl .f-lab{margin:0 0 6px}.cfm .cl .f-lab.bud{margin-top:14px;padding-top:14px;border-top:1px solid #ececec}
+.cfm .f-fld+.f-fld{margin-top:10px}
+.cfm .cr{background:#eef1f5;display:grid;place-items:center}
+.cfm .paper{width:380px;height:300px;background:#fff;border:1px solid #d9dde3;padding:30px 28px;font-size:12px;color:#333}
+.cfm .paper h4{margin:0 0 26px;text-align:center;font-size:17px;font-weight:500;letter-spacing:.35em}
+.cfm .paper p{margin:0 0 10px}.cfm .paper mark{background:rgba(47,107,216,.14);box-shadow:0 0 0 1.5px #2f6bd8;border-radius:4px;padding:1px 4px;color:inherit}
+.cfm .paper i{display:block;height:1px;background:#d5d9df;margin-top:22px}
+.cfm .cf{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;border-top:1px solid #ececec}
+.cfm .cf small{margin-right:auto;padding-left:4px;font-size:12px;color:#8a8a8a}
+.cfm .cf span{height:36px;padding:0 16px;border-radius:99px;display:grid;place-items:center;font-weight:500;font-size:13px;border:1px solid #dfe3e9}
+.cfm .cf .a{background:#111;border-color:#111;color:#fff}
+.win.narrow .cfm .card{width:740px}.win.narrow .cfm .cb{grid-template-columns:320px minmax(0,1fr)}.win.narrow .cfm .paper{width:340px}
 .win.s4 .g-up::after{opacity:1;animation:ring 1.6s ease-in-out .8s infinite}
 .win.s4 .g-tip{opacity:1;transform:none}
 @keyframes ring{50%{inset:-8px;opacity:.35}}
@@ -338,6 +359,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .line i{font-style:normal;color:var(--faint);font-size:11px}
 .line-cap{margin-top:10px;color:var(--muted);font-size:12px}
 /* 건 목록 */
+.todo{text-align:left;font-size:13px;line-height:1.55}
+.todo .th{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:14px}
+.todo .th span,.todo .tl{color:var(--muted);font-size:12px;font-weight:400}
+.todo .tl{margin:12px 0 4px}
+.todo .tn{margin-top:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.todo .tn b{display:block;font-weight:600}
+.todo .tn p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.todo .tr{display:flex;align-items:center;gap:8px;padding:3px 0}
+.todo .tr i{flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:4px}
+.todo .tr svg{flex:none;width:15px;height:15px;color:var(--muted)}
 .mini-list{display:flex;flex-direction:column;gap:2px}
 .mini-list .grp{background:#fff;border:1px solid var(--line)}
 .mini-list .row{height:30px}
@@ -506,6 +537,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3.5 14.5a1.5 1.5 0 0 1 2.3-2L9 15V11"/></symbol>
     <symbol id="i-fileplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
     <symbol id="i-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.95 13a10 10 0 1 0-8.685 8.92"/><path d="M12 6v6l4 2"/><path d="m16 19 2 2 4-4"/></symbol>
+    <symbol id="i-todo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><rect x="3" y="4" width="6" height="6" rx="1"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   </defs>
@@ -539,7 +571,7 @@ footer .logo{font-size:15px;color:var(--ink)}
 
   <div class="stage" id="demo">
     <div class="fit" id="fit">
-      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 사이드바의 「설계도서 업로드」로 설계도서를 올리면 값을 읽어 곧바로 Korus 공사품의 화면을 채우고, 「기안까지」를 누르면, 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
+      <div class="win" id="win" role="img" aria-label="Korus Browser 창. 사이드바의 「설계도서 업로드」로 설계도서를 올리면 읽은 값과 예산을 원본과 나란히 보여 주고, 「Korus에 넣기」를 누르면 공사품의 화면을 채우고, 「기안까지」를 누르면 결재선과 본문을 넣은 기안 창을 열고 결재올림 앞에서 멈추는 모습">
         <div class="w-tabs">
           <div class="w-tab">공사품의 · KORUS<i>✕</i></div><div class="w-plus">+</div>
           <div class="w-ctl"><span>—</span><span>▢</span><span>✕</span></div>
@@ -554,6 +586,7 @@ footer .logo{font-size:15px;color:var(--ink)}
           <div class="w-nav">
             <div class="it"><svg><use href="#i-home"/></svg>홈</div>
             <div class="it"><svg><use href="#i-work"/></svg>근무확인<span style="margin-left:auto;font-size:12px;color:#8a8a86">18:30</span></div>
+            <div class="it"><svg><use href="#i-todo"/></svg>할 일<span style="margin-left:auto;font-size:12px;color:#8a8a86">2</span></div>
             <div class="sp"></div>
             <div class="lab">화면<span>✎</span></div>
             <div class="it on"><svg><use href="#i-doc"/></svg>공사품의</div>
@@ -563,7 +596,7 @@ footer .logo{font-size:15px;color:var(--ink)}
             <div class="sp"></div>
             <div class="lab">업무관리</div>
             <div class="it"><svg><use href="#i-inbox"/></svg>공람</div>
-            <div class="it"><svg><use href="#i-prog"/></svg>진행</div>
+            <div class="it"><svg><use href="#i-prog"/></svg>결재</div>
             <div class="it"><svg><use href="#i-send"/></svg>발송</div>
             <div class="it"><svg><use href="#i-book"/></svg>문서</div>
             <div class="it"><svg><use href="#i-ask"/></svg>문서에 묻기</div>
@@ -639,12 +672,27 @@ footer .logo{font-size:15px;color:var(--ink)}
             </div>
           </div>
         </div>
+        <div class="cfm"><div class="card">
+          <div class="ch">공사품의 확인<em>본관 3층 강의실 환경개선 공사</em></div>
+          <div class="cb">
+            <div class="cl">
+              <div class="f-lab">품의</div>
+              <div class="f-fld"><span>품의명</span><div class="f-in">본관 3층 강의실 환경개선 공사</div></div>
+              <div class="f-fld"><span>낙찰추정액</span><div class="f-in">14,251,000<span class="u">원</span></div></div>
+              <div class="f-lab bud">예산</div>
+              <div class="f-fld"><span>저장한 예산</span><div class="f-in">시설안전과 · 시설 설비 보수</div></div>
+              <div class="f-fld"><span>예산부서</span><div class="f-in">시설안전과</div></div>
+            </div>
+            <div class="cr"><div class="paper"><h4>시설공사내역서</h4><p>공사명 : <mark>본관 3층 강의실 환경개선 공사</mark></p><p>금액 : 9,268,000원</p><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="cf"><small>넣어도 저장하지 않습니다</small><span>취소</span><span class="a">Korus에 넣기</span></div>
+        </div></div>
       </div>
     </div>
     <div class="steps" role="tablist" aria-label="데모 단계">
       <button class="step" role="tab" aria-selected="true"><b><i>1</i>설계도서 업로드</b><span>목록 아래 단추 하나로 설계도서 PDF를 올립니다.</span></button>
-      <button class="step" role="tab" aria-selected="false"><b><i>2</i>읽은 값 확인</b><span>품의명, 기간, 금액, 공종을 읽어 먼저 보여 줍니다.</span></button>
-      <button class="step" role="tab" aria-selected="false"><b><i>3</i>바로 Korus에</b><span>읽자마자 공사품의 화면을 채우고 저장 직전에 멈춥니다. 고친 값은 그 칸만 다시 넣습니다.</span></button>
+      <button class="step" role="tab" aria-selected="false"><b><i>2</i>값과 예산 확인</b><span>읽은 값과 예산을 원본과 나란히 보고 고칠 수 있습니다.</span></button>
+      <button class="step" role="tab" aria-selected="false"><b><i>3</i>Korus에 넣기</b><span>누르면 공사품의 화면을 채우고 저장 직전에 멈춥니다. 고친 값은 그 칸만 다시 넣습니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>4</i>기안까지</b><span>같은 단추가 「기안까지」로 바뀝니다. 저장하고 결재선과 본문을 넣은 기안 창을 엽니다.</span></button>
     </div>
   </div>
@@ -655,7 +703,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     <div class="eyebrow">맡길 수 있는 업무</div>
     <div class="duo">
       <h2 id="jobs-t">Korus 업무를<br>동료에게 넘기듯.</h2>
-      <p class="side">목록 아래 「서류 업로드」 단추 하나로 시작합니다. 서류에 맞는 건을 찾아 칸을 채우고, 같은 단추가 「기안까지」로 바뀝니다. <b>품의부터 착공, 준공, 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
+      <p class="side">목록 아래 「서류 업로드」 단추 하나로 시작합니다. 새 품의는 값과 예산을 확인한 뒤 채우고, 그 밖의 업무는 서류에 맞는 건을 찾아 바로 채웁니다. 다 채우면 「기안까지」가 나옵니다. <b>품의부터 착공, 준공, 납품까지</b> 똑같이 하고, 감독조서는 만들어서 붙입니다.</p>
     </div>
   </div>
   <div class="jobs">
@@ -663,7 +711,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <div class="ic"><svg><use href="#i-doc"/></svg></div>
       <div><h3>공사품의</h3><span class="addr">korus://공사품의</span></div>
       <div class="in">넣는 서류<div class="tagrow"><span class="tag">설계도서</span></div></div>
-      <p class="out">공사명, 공사기간, 총공사비를 읽고 공종별 상세 줄까지 만듭니다.</p>
+      <p class="out">공사명, 공사기간, 총공사비를 읽고 공종별 상세 줄까지 만듭니다. 쓰던 예산은 저장해 두고 골라 씁니다.</p>
     </article>
     <article class="job rise">
       <div class="ic"><svg><use href="#i-bag"/></svg></div>
@@ -774,6 +822,22 @@ footer .logo{font-size:15px;color:var(--ink)}
         <ol><li>승강기 안전점검 용역 시행</li><li>승강기 안전점검 결과 보고</li><li>지적 사항 조치 결과 제출</li></ol>
       </div></div>
     </article>
+    <article class="bx wide rise">
+      <div class="tx">
+        <h3>할 일을 적으면 관련 문서가 모입니다</h3>
+        <p>메뉴의 「할 일」에 「하반기 안전용품 구매 12.31까지」처럼 한 줄로 적으면 날짜를 읽어 날짜순으로 정리합니다. 업무관리에서 관련 있어 보이는 문서를 찾아 보여 주고, 고른 것만 그 일에 붙습니다. 붙은 문서와 지난 사례를 읽고 다음에 할 일도 하나 제안합니다. 넣을지는 직접 정하고, 체크도 직접 합니다.</p>
+        <p class="need">적기와 날짜, 체크는 누구나 쓸 수 있습니다. 문서 찾기와 제안은 이 PC에 Claude Code를 설치하고 본인 계정으로 로그인해야 됩니다.</p>
+      </div>
+      <div class="ui"><div class="panelui todo">
+        <div class="th">하반기 안전용품 구매<span>12.31 목까지</span></div>
+        <div class="tn"><b>구매 품의 올리기</b><p>수요조사가 끝났습니다. 상반기에는 그 다음에 구매 품의를 올렸습니다.</p></div>
+        <div class="tl">할 일</div>
+        <div class="tr"><i></i>부서별 수량 확인하기</div>
+        <div class="tl">관련 문서</div>
+        <div class="tr"><svg><use href="#i-doc"/></svg>하반기 안전용품 수요조사 결과</div>
+        <div class="tr"><svg><use href="#i-doc"/></svg>상반기 안전용품 구매 품의</div>
+      </div></div>
+    </article>
     <article class="bx rise">
       <h3>서류를 읽습니다</h3>
       <p>갑지에서 공사명과 기간을, 원가계산서에서 총공사비를 읽습니다. 스캔한 쪽도 이 PC 안에서 글자를 인식합니다.</p>
@@ -827,7 +891,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <h3>새 버전은 알아서</h3>
       <p>켜 둔 동안에도 새 버전을 확인하고 뒤에서 미리 받아 둡니다. 사이드바 메뉴 맨 아래 「업데이트 준비됨」을 누르면 바뀐 점을 보고 「다시 시작」이나 「끌 때 설치」를 고릅니다. 설치 창 없이 깔리고, 창 크기와 열려 있던 탭, 사이드바 목록이 그대로 돌아옵니다.</p>
       <div class="ui"><div class="updwrap">
-        <div class="updui"><span class="r">공람</span><span class="r">진행</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.10.2</small></span></div>
+        <div class="updui"><span class="r">공람</span><span class="r">결재</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.11.0</small></span></div>
         <div class="upd-steps"><div><span class="dot ok"></span>미리 받아 두기</div><div><span class="dot ok"></span>창 없이 설치</div><div><span class="dot run"></span>하던 그대로 다시 열기</div></div>
       </div></div>
     </article>
@@ -862,11 +926,11 @@ footer .logo{font-size:15px;color:var(--ink)}
     <div class="eyebrow">안심하고</div>
     <div class="duo">
       <h2 id="trust-t">내 PC에서,<br>내 권한으로만.</h2>
-      <p class="side">Korus Browser는 Korus 포털과 별개로 만든 앱입니다. 「문서에 묻기」를 쓸 때 말고는 서류가 바깥으로 나가지 않습니다.</p>
+      <p class="side">Korus Browser는 Korus 포털과 별개로 만든 앱입니다. 「문서에 묻기」와 「할 일」의 문서 찾기를 쓸 때 말고는 서류가 바깥으로 나가지 않습니다.</p>
     </div>
   </div>
   <div class="trust">
-    <div><svg><use href="#i-lock"/></svg><h3>서류는 PC 안에서</h3><p>PDF 읽기와 스캔 글자 인식 모두 이 PC에서 합니다. 「문서에 묻기」만 질문과 읽은 문서의 내용을 내 계정으로 Claude에 보냅니다.</p></div>
+    <div><svg><use href="#i-lock"/></svg><h3>서류는 PC 안에서</h3><p>PDF 읽기와 스캔 글자 인식 모두 이 PC에서 합니다. 「문서에 묻기」와 「할 일」만 적은 글과 읽은 문서의 내용을 내 계정으로 Claude에 보냅니다.</p></div>
     <div><svg><use href="#i-plug"/></svg><h3>Korus로 바로 연결</h3><p>중계 서버 없이 이 PC에서 Korus에 접속합니다. 접속 기록도 평소처럼 남습니다.</p></div>
     <div><svg><use href="#i-user"/></svg><h3>내 권한 그대로</h3><p>보이는 화면과 건은 내 Korus 계정 권한과 같습니다.</p></div>
     <div><svg><use href="#i-hand"/></svg><h3>결재올림은 사람이</h3><p>앱은 저장 직전, 기안 창 앞에서 멈춥니다. 마지막 단추는 늘 직접 누릅니다.</p></div>
