@@ -150,7 +150,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .f-fld>span:first-child{font-size:12px;font-weight:600}
 .f-in{height:32px;border:1px solid #e2e2e2;border-radius:8px;display:flex;align-items:center;padding:0 10px;background:#fafafa;font-size:12.5px;justify-content:space-between;position:relative;overflow:hidden}
 .f-in .v{transition:opacity .35s ease,transform .35s ease}
-.f-in .u{color:#8a8a8a}
+.f-in .u{color:#8a8a8a}.f-in .cv{width:12px;height:12px;flex:none;color:#8a8a8a}
 .f-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .f-src{font-size:11px;color:#8a8a8a}
 .f-foot{border-top:1px solid #ececec;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -586,7 +586,7 @@ footer .logo{font-size:15px;color:var(--ink)}
           <div class="w-nav">
             <div class="it"><svg><use href="#i-home"/></svg>홈</div>
             <div class="it"><svg><use href="#i-work"/></svg>근무확인<span style="margin-left:auto;font-size:12px;color:#8a8a86">18:30</span></div>
-            <div class="it"><svg><use href="#i-todo"/></svg>할 일<span style="margin-left:auto;font-size:12px;color:#8a8a86">2</span></div>
+            <div class="it"><svg><use href="#i-todo"/></svg>할 일<span style="margin-left:auto;font-size:12px;color:#8a8a86">2개 남음</span></div>
             <div class="sp"></div>
             <div class="lab">화면<span>✎</span></div>
             <div class="it on"><svg><use href="#i-doc"/></svg>공사품의</div>
@@ -680,8 +680,8 @@ footer .logo{font-size:15px;color:var(--ink)}
               <div class="f-fld"><span>품의명</span><div class="f-in">본관 3층 강의실 환경개선 공사</div></div>
               <div class="f-fld"><span>낙찰추정액</span><div class="f-in">14,251,000<span class="u">원</span></div></div>
               <div class="f-lab bud">예산</div>
-              <div class="f-fld"><span>저장한 예산</span><div class="f-in">시설안전과 · 시설 설비 보수</div></div>
-              <div class="f-fld"><span>예산부서</span><div class="f-in">시설안전과</div></div>
+              <div class="f-fld"><span>예산부서</span><div class="f-in">시설안전과<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></div></div>
+              <div class="f-fld"><span>사업항목</span><div class="f-in">시설 설비 보수 · 잔액 42,000,000원<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></div></div>
             </div>
             <div class="cr"><div class="paper"><h4>시설공사내역서</h4><p>공사명 : <mark>본관 3층 강의실 환경개선 공사</mark></p><p>금액 : 9,268,000원</p><i></i><i></i><i></i></div></div>
           </div>
@@ -691,7 +691,7 @@ footer .logo{font-size:15px;color:var(--ink)}
     </div>
     <div class="steps" role="tablist" aria-label="데모 단계">
       <button class="step" role="tab" aria-selected="true"><b><i>1</i>설계도서 업로드</b><span>목록 아래 단추 하나로 설계도서 PDF를 올립니다.</span></button>
-      <button class="step" role="tab" aria-selected="false"><b><i>2</i>값과 예산 확인</b><span>읽은 값과 예산을 원본과 나란히 보고 고칠 수 있습니다.</span></button>
+      <button class="step" role="tab" aria-selected="false"><b><i>2</i>값과 예산 확인</b><span>읽은 값을 원본과 나란히 보고, 예산은 잔액을 보며 목록에서 고릅니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>3</i>Korus에 넣기</b><span>누르면 공사품의 화면을 채우고 저장 직전에 멈춥니다. 고친 값은 그 칸만 다시 넣습니다.</span></button>
       <button class="step" role="tab" aria-selected="false"><b><i>4</i>기안까지</b><span>같은 단추가 「기안까지」로 바뀝니다. 저장하고 결재선과 본문을 넣은 기안 창을 엽니다.</span></button>
     </div>
@@ -711,7 +711,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <div class="ic"><svg><use href="#i-doc"/></svg></div>
       <div><h3>공사품의</h3><span class="addr">korus://공사품의</span></div>
       <div class="in">넣는 서류<div class="tagrow"><span class="tag">설계도서</span></div></div>
-      <p class="out">공사명, 공사기간, 총공사비를 읽고 공종별 상세 줄까지 만듭니다. 쓰던 예산은 저장해 두고 골라 씁니다.</p>
+      <p class="out">공사명, 공사기간, 총공사비를 읽고 공종별 상세 줄까지 만듭니다. 예산은 Korus 목록에서 잔액을 보며 고릅니다.</p>
     </article>
     <article class="job rise">
       <div class="ic"><svg><use href="#i-bag"/></svg></div>
@@ -891,7 +891,7 @@ footer .logo{font-size:15px;color:var(--ink)}
       <h3>새 버전은 알아서</h3>
       <p>켜 둔 동안에도 새 버전을 확인하고 뒤에서 미리 받아 둡니다. 사이드바 메뉴 맨 아래 「업데이트 준비됨」을 누르면 바뀐 점을 보고 「다시 시작」이나 「끌 때 설치」를 고릅니다. 설치 창 없이 깔리고, 창 크기와 열려 있던 탭, 사이드바 목록이 그대로 돌아옵니다.</p>
       <div class="ui"><div class="updwrap">
-        <div class="updui"><span class="r">공람</span><span class="r">결재</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.11.0</small></span></div>
+        <div class="updui"><span class="r">공람</span><span class="r">결재</span><span class="r">발송</span><span class="u">업데이트 준비됨<small>0.11.1</small></span></div>
         <div class="upd-steps"><div><span class="dot ok"></span>미리 받아 두기</div><div><span class="dot ok"></span>창 없이 설치</div><div><span class="dot run"></span>하던 그대로 다시 열기</div></div>
       </div></div>
     </article>
